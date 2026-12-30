@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b0d11">
   <title>Kryptone · AI workspace</title>
-  <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <aside class="rail">
@@ -13,6 +12,7 @@
     <nav aria-label="Workspace">
       <button class="nav active" data-page="assistant"><span>◉</span> Assistant</button>
       <button class="nav" data-page="organizer"><span>☷</span> Organizer</button>
+      <button class="nav" data-page="models"><span>✧</span> Model hub</button>
       <button class="nav" data-page="studio"><span>◇</span> 3D Studio</button>
       <button class="nav" data-page="library"><span>▤</span> Setup guide</button>
     </nav>
@@ -66,6 +66,14 @@
         <article class="card"><div class="eyebrow">MEMORY / NOTES</div><h2>Notes</h2><form id="noteForm" class="inline-form"><input id="noteInput" maxlength="2000" placeholder="Add a note" required><button class="primary">Save</button></form><input id="noteSearch" class="search-notes" placeholder="Search notes" aria-label="Search notes"><div id="noteBoard" class="board-list"></div></article>
       </div>
     </section>
+    <section id="models" class="page" hidden>
+      <div class="model-intro card">
+        <div class="eyebrow">KRYPTONE / MODEL SYSTEM</div>
+        <h2>Choose your intelligence</h2>
+        <p>Start with GPT-OSS for general questions. Choose a coding, lightweight or specialist model for other work. Windows full setup downloads the catalog; lite setup downloads the starter.</p>
+      </div>
+      <div id="modelCards" class="model-grid"></div>
+    </section>
     <section id="studio" class="page" hidden>
       <div class="studio-grid"><div class="card"><div class="eyebrow">GEOMETRY</div><h2>Primitive studio</h2><p class="sub">Build a shape, preview it, and export its mesh or Blender code.</p>
         <label>Shape<select id="shape"><option>Box</option><option>Sphere</option><option>Cylinder</option><option>Cone</option><option>Torus</option></select></label>
@@ -80,7 +88,7 @@
           <a class="primary link" href="/kryptone-desktop.zip" download>Download desktop ZIP ↓</a>
           <ol class="steps">
             <li><strong>Download and extract.</strong> Extract the ZIP to a folder such as <code>C:\\Kryptone</code>. Open the <b>Kryptone Assistant</b> folder.</li>
-            <li><strong>Run the smaller setup.</strong> Double-click <code>desktop-lite.cmd</code>. Keep the command window open while it installs dependencies, Whisper and the starter Ollama model. Internet and free disk space are needed for setup.</li>
+          <li><strong>Run setup.</strong> Double-click <code>desktop.cmd</code> to install the recommended catalog, or <code>desktop-lite.cmd</code> for only the compact starter. Keep the command window open. Internet and free disk space are needed; the full catalog can be large.</li>
             <li><strong>Open the workspace.</strong> When it launches, select an installed model. Type “What time is it?” or ask a question. If setup fails, read the message in the command window and see the troubleshooting notes below.</li>
             <li><strong>Enable voice.</strong> Select Live voice or Hands-free in the desktop app and allow microphone access if Windows asks. Live voice listens between replies; Hands-free waits for the chosen wake word.</li>
             <li><strong>Choose more tools.</strong> Open Tasks, Pilot, 3D Studio or Settings from the sidebar. Pet mode keeps a floating companion open while Kryptone runs. Use Quit Kryptone in the pet panel to stop it.</li>
@@ -132,12 +140,12 @@
   </main>
   <div id="toast" class="toast" role="status" hidden><span id="toastText"></span><button id="dismissToast" class="outline">Dismiss</button></div>
   <dialog id="settings"><form id="settingsForm"><div class="eyebrow">CONNECTION</div><h2>Model settings</h2><p class="sub">Use an endpoint you control. An API key is optional for local Ollama.</p>
+    <label>Recommended model<select id="modelPreset"><option value="">Choose a preset</option></select></label>
     <label>Base URL<input id="baseUrl" type="url" placeholder="http://localhost:11434/v1" required></label>
     <label>Model<input id="modelName" placeholder="llama3.2" required></label>
     <label>API key (optional)<input id="apiKey" type="password" autocomplete="off"></label>
     <div class="dialog-actions"><button type="button" id="cancel" class="outline">Cancel</button><button class="primary">Use model</button></div>
   </form></dialog>
-  <script src="workspace.js"></script>
-  <script src="app.js"></script>
+  <script type="module" src="/main.ts"></script>
 </body>
 </html>

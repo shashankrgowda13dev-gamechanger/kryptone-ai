@@ -1,0 +1,9 @@
+[
+  {"id":"gpt-oss:20b","name":"GPT-OSS 20B","role":"Everyday reasoning","description":"Default for general questions and reasoning.","vision":false,"lite":false,"url":"https://ollama.com/library/gpt-oss"},
+  {"id":"muse-glimmer-1.5","name":"Muse Glimmer 1.5","role":"Coding & complex tasks","description":"Text and image model for coding and multi-step work. Requires substantial memory.","vision":true,"lite":false,"url":"https://ollama.com/library/muse-glimmer-1.5"},
+  {"id":"inkling-2-mini","name":"Inkling 2 Mini","role":"Coding & vision","description":"Text and image model for coding and complex tasks. Requires substantial memory.","vision":true,"lite":false,"url":"https://ollama.com/library/inkling-2-mini"},
+  {"id":"lfm3","name":"LFM3","role":"Lightweight text","description":"Small text model for everyday local tasks.","vision":false,"lite":false,"url":"https://ollama.com/library/lfm3"},
+  {"id":"nemotron-3.5-bolt:e2b","name":"Nemotron Bolt E2B","role":"Lightweight starter","description":"Compact text model used by the lite setup.","vision":false,"lite":true,"url":"https://ollama.com/library/nemotron-3.5-bolt"},
+  {"id":"nemotron-3.5-bolt:e4b","name":"Nemotron Bolt E4B","role":"Compact vision","description":"Compact text and image model for local tasks.","vision":true,"lite":false,"url":"https://ollama.com/library/nemotron-3.5-bolt"},
+  {"id":"medgemma","name":"MedGemma","role":"Medical research","description":"Medical text and image research model. Not a substitute for a clinician.","vision":true,"lite":false,"url":"https://ollama.com/library/medgemma"}
+]

@@ -1,0 +1,13 @@
+{
+  "name": "kryptone-ai-workspace",
+  "private": true,
+  "version": "2.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {"gsap": "^3.15.0"},
+  "devDependencies": {"typescript": "^5.8.0", "vite": "^7.0.0"}
+}

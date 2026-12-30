@@ -11,10 +11,11 @@ screen tools, a floating pet and integrations.
    Download desktop ZIP** in the web workspace.
 2. Right-click the ZIP and choose **Extract All**. Open the extracted
    **Kryptone Assistant** folder. A short path such as `C:\Kryptone` is useful.
-3. Double-click `desktop-lite.cmd`. Keep the command window open. First setup
-   needs internet and disk space to install Python dependencies, Whisper and a
-   starter Ollama model. Windows Package Manager may install missing Python or
-   Ollama. Follow any installer prompts.
+3. Double-click `desktop.cmd` for the recommended model catalog. Keep the
+   command window open. First setup needs internet and substantial disk space:
+   several models are large. Windows Package Manager may install missing Python
+   or Ollama. Follow any installer prompts. Use `desktop-lite.cmd` instead for
+   only the compact Nemotron starter.
 4. When the workspace opens, select an installed model. Type `What time is it?`
    to try a local command, then ask a question to use the model.
 5. Choose **Live voice** to speak between replies, or enable **Hands-free** and
@@ -46,6 +47,25 @@ If a model download fails, check its exact name and available disk space. Select
 any installed text model for chat. Screen tasks need an image capable model.
 If the microphone does not work, check Windows microphone permissions and the
 selected input device. See `README.md` inside the desktop ZIP for more details.
+
+## Recommended models
+
+Full Windows setup pulls every model in `models.json`, which is also the
+source for the Model hub and desktop catalog. Lite setup pulls only the model
+marked `lite`. Run `ollama-models.cmd` to download one model later.
+
+| Model | Suggested use | Pull command |
+| --- | --- | --- |
+| GPT-OSS 20B | General questions and reasoning | `ollama pull gpt-oss:20b` |
+| Muse Glimmer 1.5 | Coding and complex tasks | `ollama pull muse-glimmer-1.5` |
+| Inkling 2 Mini | Coding and vision | `ollama pull inkling-2-mini` |
+| LFM3 | Lightweight text | `ollama pull lfm3` |
+| Nemotron Bolt E2B | Lightweight starter | `ollama pull nemotron-3.5-bolt:e2b` |
+| Nemotron Bolt E4B | Compact vision | `ollama pull nemotron-3.5-bolt:e4b` |
+| MedGemma | Medical research, not clinical advice | `ollama pull medgemma` |
+
+Choose models according to available memory and disk space. Setup reports
+failed pulls so you can retry. MedGemma is not a substitute for a clinician.
 
 ## Use the browser workspace
 
@@ -103,10 +123,24 @@ and model access depend on the browser and provider. The desktop app uses local
 Whisper after setup; voice pauses during replies. The web workspace cannot
 control Windows applications.
 
+## Develop the web workspace
+
+The frontend uses TypeScript, JavaScript, CSS, Vite and GSAP. Install Node.js
+20.19+ or 22.12+, then run:
+
+```sh
+npm install
+npm run dev
+```
+
+For a production build, run `npm run build`, then `npm run preview`.
+The Windows backend uses Python. The web app requires a Vite build; opening
+`index.html` as a local file will not load the TypeScript modules.
+
 ## Deploy on Vercel
 
-Import this repository as a new Vercel project. The included `vercel.json`
-serves the static workspace. No environment variables are required. Desktop
+Import this repository as a Vite project. Vercel runs `npm run build` and
+serves `dist`. No environment variables are required for the workspace. Desktop
 controls and offline models run on Windows, not on Vercel.
 
 ## License

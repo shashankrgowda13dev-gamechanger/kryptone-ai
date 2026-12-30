@@ -1,3 +1,4 @@
+const $=id=>document.getElementById(id);
 // Meshes use Z as the up axis. Each face references zero based vertices.
 function mesh(shape,scale){const v=[],f=[];const add=(x,y,z)=>{v.push([x*scale,y*scale,z*scale]);return v.length-1;};
   if(shape==='Box'){for(const p of [[-.5,-.5,-.5],[.5,-.5,-.5],[.5,.5,-.5],[-.5,.5,-.5],[-.5,-.5,.5],[.5,-.5,.5],[.5,.5,.5],[-.5,.5,.5]])add(...p);f.push([0,3,2,1],[4,5,6,7],[0,1,5,4],[1,2,6,5],[2,3,7,6],[3,0,4,7]);return {v,f};}

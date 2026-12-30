@@ -1,7 +1,8 @@
-'use strict';
+import { download } from './utils';
 const $=id=>document.getElementById(id);
 const stateNames={ready:'Your workspace is ready.',listening:'Listening for your next turn.',thinking:'Preparing a reply…',speaking:'Reading the reply aloud.'};
 function state(s){
+  window.dispatchEvent(new CustomEvent('kryptone:state',{detail:s}));
   $('stage').dataset.state=s;$('stateLabel').textContent=s[0].toUpperCase()+s.slice(1);
   $('stateHint').textContent=stateNames[s];
   document.querySelectorAll('.states button').forEach(b=>b.classList.toggle('selected',b.dataset.state===s));
@@ -33,7 +34,8 @@ function welcome(){
 function page(name){
   document.querySelectorAll('.nav').forEach(n=>n.classList.toggle('active',n.dataset.page===name));
   document.querySelectorAll('.page').forEach(p=>p.hidden=p.id!==name);
-  $('pageTitle').textContent={assistant:'Assistant',organizer:'Organizer',studio:'3D Studio',library:'Setup guide'}[name];
+  $('pageTitle').textContent={assistant:'Assistant',organizer:'Organizer',models:'Model hub',studio:'3D Studio',library:'Setup guide'}[name];
+  window.dispatchEvent(new CustomEvent('kryptone:page',{detail:name}));
   if(name==='organizer')renderBoard();
 }
 document.querySelectorAll('.nav').forEach(b=>b.onclick=()=>page(b.dataset.page));
