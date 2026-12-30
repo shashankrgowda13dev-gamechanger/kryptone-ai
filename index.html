@@ -61,11 +61,54 @@
       </div><div class="card canvas-card"><canvas id="canvas" width="700" height="500" aria-label="Rotating 3D shape preview"></canvas></div></div>
     </section>
     <section id="library" class="page" hidden>
-      <div class="guide-grid">
-        <article class="card"><div class="eyebrow">01 / DESKTOP</div><h2>Install on Windows</h2><p>Download the project, extract the ZIP and run <b>desktop-lite.cmd</b>. First setup needs internet and downloads a local model and Whisper. Run <b>desktop.cmd</b> for the larger model set.</p><a class="primary link" href="/kryptone-desktop.zip" download>Download desktop ZIP ↓</a></article>
-        <article class="card"><div class="eyebrow">02 / VOICE</div><h2>Live conversation</h2><p>Choose Live voice and allow microphone access. The browser listens between replies. Browser speech recognition may use your browser provider’s service. Stop speech cancels playback.</p></article>
-        <article class="card"><div class="eyebrow">03 / MODELS</div><h2>Connect a model</h2><p>Open Model settings to enter an OpenAI compatible endpoint and model name. Your browser must be able to reach the endpoint and the provider must allow browser requests. Settings stay in this tab.</p></article>
-        <article class="card"><div class="eyebrow">04 / FEATURES</div><h2>Desktop tools</h2><p>The Windows app adds local Whisper, a floating pet, Pilot with per-step approval, Ollama chat, notes, tasks, 3D exports, a Figma plugin and a VS Code extension. See the included README for setup and limitations.</p></article>
+      <div class="guide-wrap">
+        <article class="card guide-hero"><div class="eyebrow">GET STARTED</div><h2>Install Kryptone on Windows</h2>
+          <p>Use the desktop edition for local models, offline transcription and Windows tools. The browser workspace works separately.</p>
+          <a class="primary link" href="/kryptone-desktop.zip" download>Download desktop ZIP ↓</a>
+          <ol class="steps">
+            <li><strong>Download and extract.</strong> Extract the ZIP to a folder such as <code>C:\\Kryptone</code>. Open the <b>Kryptone Assistant</b> folder.</li>
+            <li><strong>Run the smaller setup.</strong> Double-click <code>desktop-lite.cmd</code>. Keep the command window open while it installs dependencies, Whisper and the starter Ollama model. Internet and free disk space are needed for setup.</li>
+            <li><strong>Open the workspace.</strong> When it launches, select an installed model. Type “What time is it?” or ask a question. If setup fails, read the message in the command window and see the troubleshooting notes below.</li>
+            <li><strong>Enable voice.</strong> Select Live voice or Hands-free in the desktop app and allow microphone access if Windows asks. Live voice listens between replies; Hands-free waits for the chosen wake word.</li>
+            <li><strong>Choose more tools.</strong> Open Tasks, Pilot, 3D Studio or Settings from the sidebar. Pet mode keeps a floating companion open while Kryptone runs. Use Quit Kryptone in the pet panel to stop it.</li>
+          </ol>
+        </article>
+        <article class="card"><div class="eyebrow">WINDOWS / ALTERNATIVES</div><h2>Models and troubleshooting</h2>
+          <ul class="guide-list"><li><code>desktop.cmd</code> attempts the full recommended model set and Claude Code. It can require many tens of GB and separate account setup.</li>
+          <li><code>desktop-local.cmd</code> opens an existing installation with dependencies and Whisper already present.</li>
+          <li>If Ollama is missing, install it from <a href="https://ollama.com/download/windows" target="_blank" rel="noopener">Ollama for Windows</a>. Start Ollama, then run <code>ollama pull llama3.2</code> in PowerShell to install a text model.</li>
+          <li>If a model pull fails, run <code>ollama list</code> and choose an installed model. The full set may include models unavailable for your hardware or provider.</li>
+          <li>For a manual dependency setup, open PowerShell in the extracted folder and run these commands one at a time:</li></ul>
+          <pre><code>py -3.12 -m venv .venv
+.\\.venv\\Scripts\\python.exe -m pip install -r requirements.txt
+.\\.venv\\Scripts\\python.exe setup_whisper.py
+.\\desktop-local.cmd</code></pre>
+          <p>Install Python 3.12 first if <code>py</code> is unavailable. Start Ollama before launching the app. Check Windows microphone permissions if voice does not start.</p>
+        </article>
+        <article class="card"><div class="eyebrow">BROWSER / QUICK START</div><h2>Use the web workspace</h2>
+          <ol class="steps"><li>Open <b>Assistant</b> and type a command such as “Show tasks” or “Note buy milk”.</li>
+          <li>For open-ended replies, choose <b>Model settings</b>. Enter the base URL and model name for an OpenAI compatible endpoint that permits browser requests. Enter a key only if your provider requires one.</li>
+          <li>Choose <b>Live voice</b> and allow microphone access. Browser speech recognition may use your browser provider’s service. Turn Live voice off to stop listening.</li>
+          <li>Open <b>3D Studio</b>, select a shape and size, then export OBJ or Blender code.</li></ol>
+          <p>Browser restrictions may prevent a hosted page from reaching a local Ollama endpoint. Use the Windows app for local Ollama, offline Whisper and desktop controls.</p>
+        </article>
+        <article class="card"><div class="eyebrow">TASKS / DESKTOP</div><h2>What Kryptone can do</h2>
+          <div class="task-guide">
+            <div><strong>Chat and voice</strong><p>Ask questions, draft text or code with an installed model. Type, use push to talk, or turn on Live voice. Voice pauses during replies.</p></div>
+            <div><strong>Notes and tasks</strong><p>Try “Note buy milk”, “Show notes”, “Task finish report”, “Show tasks” or “Morning brief”. Manage tasks in the Tasks panel.</p></div>
+            <div><strong>Timers and calendar</strong><p>Try “Timer 5 minutes”. Import an .ics calendar for the brief. Timers run while the app is open; recurring events are not expanded.</p></div>
+            <div><strong>Web and weather</strong><p>Try “Search web for design trends” or “Weather in Bengaluru”. These need internet. Search opens a browser.</p></div>
+            <div><strong>PC commands</strong><p>Try “Open calculator”, “Open notepad”, “Open paint”, “Volume up”, “Mute”, “Play pause”, “PC status” or “Read clipboard”.</p></div>
+            <div><strong>Screen and camera</strong><p>Attach text or images, capture a camera photo, or capture the screen. Select a vision model to ask about an image before sending it.</p></div>
+            <div><strong>Visual Pilot</strong><p>Select a local vision model in Pilot, describe a task and start. Review each proposed click, scroll, typing or key action before approving. Stop cancels the current proposal.</p></div>
+            <div><strong>3D Studio</strong><p>Describe a scene to a local text model or edit its JSON. Preview, rotate and export GLB, Blender Python or scene JSON. Geometry uses primitives.</p></div>
+            <div><strong>Figma and VS Code</strong><p>The ZIP includes a Figma development plugin for simple layer export and frame creation, and a VS Code extension for local model chat and inserting replies. See the desktop README to load them.</p></div>
+            <div><strong>Desktop pet</strong><p>Use the floating panel for chat and voice, move it with its grip, and reopen the workspace or Pilot. Choose Quit Kryptone to end the session.</p></div>
+          </div>
+        </article>
+        <article class="card"><div class="eyebrow">CURRENT LIMITS</div><h2>What is not included</h2>
+          <p>Kryptone is a prototype. Gmail and Google Calendar sync, Telegram, voice identity, automatic news, palm gestures and alarms while closed are not implemented. Pilot needs approval for each step and is not an unattended agent. Browser voice and model availability depend on the browser and provider.</p>
+        </article>
       </div>
     </section>
   </main>
