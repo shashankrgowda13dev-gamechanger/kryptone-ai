@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0d11">
+  <title>Kryptone · AI workspace</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="rail">
+    <div class="brand"><span class="logo">K</span><span>Kryptone<small>AI WORKSPACE</small></span></div>
+    <nav aria-label="Workspace">
+      <button class="nav active" data-page="assistant"><span>◉</span> Assistant</button>
+      <button class="nav" data-page="studio"><span>◇</span> 3D Studio</button>
+      <button class="nav" data-page="library"><span>▤</span> Setup guide</button>
+    </nav>
+    <div class="rail-bottom"><span class="status-dot"></span> Browser workspace<br><small>Desktop edition available</small></div>
+  </aside>
+  <main>
+    <header><div><div class="eyebrow">KRYPTONE / WORKSPACE</div><h1 id="pageTitle">Assistant</h1></div><button id="connect" class="outline">Model settings</button></header>
+    <section id="assistant" class="page">
+      <div class="workspace">
+        <div class="stage" id="stage" data-state="ready">
+          <div class="stage-meta"><span>CHARACTER / 01</span><span>WHITE</span></div>
+          <div class="orb-area" aria-hidden="true">
+            <div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div>
+            <svg class="orb" viewBox="0 0 240 240">
+              <defs>
+                <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".43" stop-color="#e7e9ed"/><stop offset=".77" stop-color="#aeb3bc"/><stop offset="1" stop-color="#676d78"/></linearGradient>
+                <radialGradient id="core" cx="32%" cy="23%" r="85%"><stop stop-color="#fff"/><stop offset=".55" stop-color="#e3e6ea"/><stop offset="1" stop-color="#858b95"/></radialGradient>
+              </defs>
+              <g class="shells" fill="url(#metal)" stroke="#d4d8df" stroke-width=".7">
+                <path d="M119 15C67 15 24 51 17 100c15-24 39-39 68-44 7-19 18-32 34-41Z"/>
+                <path d="M129 17c51 4 91 42 96 91-12-24-35-41-63-49-7-19-18-32-33-42Z"/>
+                <path d="M17 111c-2 48 28 90 74 105-17-18-26-43-26-70-21-7-37-18-48-35Z"/>
+                <path d="M223 119c-2 48-35 88-81 99 20-17 31-40 34-67 22-6 38-17 47-32Z"/>
+                <path d="M101 223c15-12 23-28 27-46 12-3 24-8 35-16-4 27-20 49-44 63Z"/>
+              </g>
+              <path d="M119 56c38 0 69 28 69 65s-30 66-68 66-68-29-68-66 29-65 67-65Z" fill="url(#core)" stroke="#e9ebef" stroke-width="1.2"/>
+              <g class="eyes" fill="#323842"><rect x="85" y="106" width="12" height="28" rx="6"/><rect x="140" y="106" width="12" height="28" rx="6"/></g>
+            </svg>
+          </div>
+          <div class="state-label" id="stateLabel">Ready</div><p class="sub" id="stateHint">Your workspace is ready.</p>
+          <div class="states"><button data-state="ready" class="selected">Ready</button><button data-state="listening">Listening</button><button data-state="thinking">Thinking</button><button data-state="speaking">Speaking</button></div>
+        </div>
+        <div class="chat">
+          <div class="chat-head"><div><div class="eyebrow">CONVERSATION</div><h2>Chat</h2></div><button id="clear" class="outline">Clear</button></div>
+          <div id="messages" class="messages" aria-live="polite"></div>
+          <form id="compose"><input id="input" autocomplete="off" placeholder="Ask Kryptone anything…" aria-label="Message"><button class="primary" type="submit">Send ↑</button></form>
+          <div class="voice-row"><button id="live" class="outline">◉ Live voice</button><button id="stop" class="outline">Stop speech</button><label><input id="read" type="checkbox"> Read replies</label></div>
+          <div class="foot" id="modelStatus">Local commands · no model connected</div>
+        </div>
+      </div>
+    </section>
+    <section id="studio" class="page" hidden>
+      <div class="studio-grid"><div class="card"><div class="eyebrow">GEOMETRY</div><h2>Primitive studio</h2><p class="sub">Build a shape, preview it, and export its mesh or Blender code.</p>
+        <label>Shape<select id="shape"><option>Box</option><option>Sphere</option><option>Cylinder</option><option>Cone</option><option>Torus</option></select></label>
+        <label>Size <input id="size" type="range" min="0.5" max="3" step="0.1" value="1"></label>
+        <button class="primary" id="obj">Export OBJ</button> <button class="outline" id="blend">Blender code</button>
+      </div><div class="card canvas-card"><canvas id="canvas" width="700" height="500" aria-label="Rotating 3D shape preview"></canvas></div></div>
+    </section>
+    <section id="library" class="page" hidden>
+      <div class="guide-grid">
+        <article class="card"><div class="eyebrow">01 / DESKTOP</div><h2>Install on Windows</h2><p>Download the project, extract the ZIP and run <b>desktop-lite.cmd</b>. First setup needs internet and downloads a local model and Whisper. Run <b>desktop.cmd</b> for the larger model set.</p><a class="primary link" href="/kryptone-desktop.zip" download>Download desktop ZIP ↓</a></article>
+        <article class="card"><div class="eyebrow">02 / VOICE</div><h2>Live conversation</h2><p>Choose Live voice and allow microphone access. The browser listens between replies. Browser speech recognition may use your browser provider’s service. Stop speech cancels playback.</p></article>
+        <article class="card"><div class="eyebrow">03 / MODELS</div><h2>Connect a model</h2><p>Open Model settings to enter an OpenAI compatible endpoint and model name. Your browser must be able to reach the endpoint and the provider must allow browser requests. Settings stay in this tab.</p></article>
+        <article class="card"><div class="eyebrow">04 / FEATURES</div><h2>Desktop tools</h2><p>The Windows app adds local Whisper, a floating pet, Pilot with per-step approval, Ollama chat, notes, tasks, 3D exports, a Figma plugin and a VS Code extension. See the included README for setup and limitations.</p></article>
+      </div>
+    </section>
+  </main>
+  <dialog id="settings"><form id="settingsForm"><div class="eyebrow">CONNECTION</div><h2>Model settings</h2><p class="sub">Use an endpoint you control. An API key is optional for local Ollama.</p>
+    <label>Base URL<input id="baseUrl" type="url" placeholder="http://localhost:11434/v1" required></label>
+    <label>Model<input id="modelName" placeholder="llama3.2" required></label>
+    <label>API key (optional)<input id="apiKey" type="password" autocomplete="off"></label>
+    <div class="dialog-actions"><button type="button" id="cancel" class="outline">Cancel</button><button class="primary">Use model</button></div>
+  </form></dialog>
+  <script src="app.js"></script>
+</body>
+</html>
