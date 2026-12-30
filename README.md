@@ -57,7 +57,16 @@ selected input device. See `README.md` inside the desktop ZIP for more details.
    unable to reach a local Ollama server. Settings stay in the current tab.
 3. Select **Live voice** and allow microphone access. Browser speech recognition
    may use your browser provider’s service. It listens between spoken replies.
-4. Open **3D Studio**, select a shape and size, and export OBJ or Blender code.
+4. Open **Organizer** to add and check off tasks, search notes, or schedule and
+   cancel reminders. You can also say or type `Complete task 1`,
+   `Search notes for milk`, or `Remind me in 5 minutes to take a break`.
+   Reminders appear while the tab is open or when you return.
+5. Attach a text, Markdown, CSV or JSON file under 60 KB for a model reply.
+   Replies stream when the endpoint supports it; **Stop reply** cancels a
+   generation. **Export** saves the current conversation as text.
+6. Try `Weather in Bengaluru` for current conditions from Open-Meteo or
+   `Search web for design trends` for a search link. Internet is required.
+7. Open **3D Studio**, select a shape and size, and export OBJ or Blender code.
 
 ## Desktop tasks and examples
 
@@ -66,6 +75,8 @@ selected input device. See `README.md` inside the desktop ZIP for more details.
 | Questions, writing and code | Type or speak a request with an installed Ollama model. |
 | Notes | `Note buy milk`, `Show notes` |
 | Tasks | `Task finish report`, `Show tasks`; manage them in **Tasks**. |
+| Reminders | `Remind me in 5 minutes to take a break`, `Show reminders`, `Cancel reminder 1`; schedule or cancel in **Tasks**. |
+| Task and note search | `Complete task 1`, `Search notes for report` |
 | Brief and timer | `Morning brief`, `Timer 5 minutes`; timers run while the app is open. |
 | Calendar | Import an `.ics` file in **Tasks**. Recurring events are not expanded. |
 | Weather and search | `Weather in Bengaluru`, `Search web for design trends`; internet required. |
@@ -86,7 +97,8 @@ primitives; complex organic models need further editing.
 ## Current limits
 
 Gmail and Google Calendar sync, Telegram, voice identity, automatic news, palm
-gestures and alarms while the app is closed are not implemented. Browser voice
+gestures and alarms while the app is closed are not implemented. Reminders
+appear when the app is open or reopened. Browser voice
 and model access depend on the browser and provider. The desktop app uses local
 Whisper after setup; voice pauses during replies. The web workspace cannot
 control Windows applications.

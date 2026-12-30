@@ -12,6 +12,7 @@
     <div class="brand"><span class="logo">K</span><span>Kryptone<small>AI WORKSPACE</small></span></div>
     <nav aria-label="Workspace">
       <button class="nav active" data-page="assistant"><span>◉</span> Assistant</button>
+      <button class="nav" data-page="organizer"><span>☷</span> Organizer</button>
       <button class="nav" data-page="studio"><span>◇</span> 3D Studio</button>
       <button class="nav" data-page="library"><span>▤</span> Setup guide</button>
     </nav>
@@ -45,12 +46,24 @@
           <div class="states"><button data-state="ready" class="selected">Ready</button><button data-state="listening">Listening</button><button data-state="thinking">Thinking</button><button data-state="speaking">Speaking</button></div>
         </div>
         <div class="chat">
-          <div class="chat-head"><div><div class="eyebrow">CONVERSATION</div><h2>Chat</h2></div><button id="clear" class="outline">Clear</button></div>
+          <div class="chat-head"><div><div class="eyebrow">CONVERSATION</div><h2>Chat</h2></div><div class="chat-actions"><button id="exportChat" class="outline">Export</button><button id="clear" class="outline">Clear</button></div></div>
           <div id="messages" class="messages" aria-live="polite"></div>
-          <form id="compose"><input id="input" autocomplete="off" placeholder="Ask Kryptone anything…" aria-label="Message"><button class="primary" type="submit">Send ↑</button></form>
-          <div class="voice-row"><button id="live" class="outline">◉ Live voice</button><button id="stop" class="outline">Stop speech</button><label><input id="read" type="checkbox"> Read replies</label></div>
+          <form id="compose"><button id="attach" class="outline" type="button" aria-label="Attach text file">+</button><input id="file" type="file" accept=".txt,.md,.csv,.json" hidden><input id="input" autocomplete="off" placeholder="Ask Kryptone anything…" aria-label="Message"><button class="primary" id="sendButton" type="submit">Send ↑</button></form>
+          <div class="attachment" id="attachmentInfo" hidden></div>
+          <div class="voice-row"><button id="live" class="outline">◉ Live voice</button><button id="stop" class="outline">Stop speech</button><button id="stopReply" class="outline" hidden>Stop reply</button><label><input id="read" type="checkbox"> Read replies</label></div>
           <div class="foot" id="modelStatus">Local commands · no model connected</div>
         </div>
+      </div>
+    </section>
+    <section id="organizer" class="page" hidden>
+      <div class="organizer-grid">
+        <article class="card"><div class="eyebrow">WORK / TASKS</div><h2>Task list</h2><p class="sub">Check off work as you finish it.</p>
+          <form id="taskForm" class="inline-form"><input id="taskInput" maxlength="300" placeholder="Add a task" required><button class="primary">Add</button></form><div id="taskBoard" class="board-list"></div>
+        </article>
+        <article class="card"><div class="eyebrow">TIME / REMINDERS</div><h2>Reminders</h2><p class="sub">Reminders appear while this tab is open. Overdue reminders appear when you return.</p>
+          <form id="reminderForm" class="stack-form"><input id="reminderInput" maxlength="300" placeholder="What should I remind you about?" required><input id="reminderAt" type="datetime-local" aria-label="Reminder date and time" required><button class="primary">Set reminder</button></form><div id="reminderBoard" class="board-list"></div>
+        </article>
+        <article class="card"><div class="eyebrow">MEMORY / NOTES</div><h2>Notes</h2><form id="noteForm" class="inline-form"><input id="noteInput" maxlength="2000" placeholder="Add a note" required><button class="primary">Save</button></form><input id="noteSearch" class="search-notes" placeholder="Search notes" aria-label="Search notes"><div id="noteBoard" class="board-list"></div></article>
       </div>
     </section>
     <section id="studio" class="page" hidden>
@@ -89,6 +102,9 @@
           <ol class="steps"><li>Open <b>Assistant</b> and type a command such as “Show tasks” or “Note buy milk”.</li>
           <li>For open-ended replies, choose <b>Model settings</b>. Enter the base URL and model name for an OpenAI compatible endpoint that permits browser requests. Enter a key only if your provider requires one.</li>
           <li>Choose <b>Live voice</b> and allow microphone access. Browser speech recognition may use your browser provider’s service. Turn Live voice off to stop listening.</li>
+          <li>Open <b>Organizer</b> to check off tasks, search notes and schedule or cancel reminders. Try “Remind me in 5 minutes to take a break”. Reminders appear while the tab is open or when you return.</li>
+          <li>Attach a text, Markdown, CSV or JSON file under 60 KB for a model reply. Use <b>Stop reply</b> to cancel generation and <b>Export</b> to save the conversation.</li>
+          <li>Try “Weather in Bengaluru” for Open-Meteo conditions or “Search web for design trends” for a search link. These require internet.</li>
           <li>Open <b>3D Studio</b>, select a shape and size, then export OBJ or Blender code.</li></ol>
           <p>Browser restrictions may prevent a hosted page from reaching a local Ollama endpoint. Use the Windows app for local Ollama, offline Whisper and desktop controls.</p>
         </article>
@@ -96,6 +112,8 @@
           <div class="task-guide">
             <div><strong>Chat and voice</strong><p>Ask questions, draft text or code with an installed model. Type, use push to talk, or turn on Live voice. Voice pauses during replies.</p></div>
             <div><strong>Notes and tasks</strong><p>Try “Note buy milk”, “Show notes”, “Task finish report”, “Show tasks” or “Morning brief”. Manage tasks in the Tasks panel.</p></div>
+            <div><strong>Named reminders</strong><p>Try “Remind me in 5 minutes to take a break”, “Show reminders” or “Cancel reminder 1”. Schedule and cancel reminders in Tasks.</p></div>
+            <div><strong>Search and completion</strong><p>Try “Search notes for report” or “Complete task 1” after viewing your task list.</p></div>
             <div><strong>Timers and calendar</strong><p>Try “Timer 5 minutes”. Import an .ics calendar for the brief. Timers run while the app is open; recurring events are not expanded.</p></div>
             <div><strong>Web and weather</strong><p>Try “Search web for design trends” or “Weather in Bengaluru”. These need internet. Search opens a browser.</p></div>
             <div><strong>PC commands</strong><p>Try “Open calculator”, “Open notepad”, “Open paint”, “Volume up”, “Mute”, “Play pause”, “PC status” or “Read clipboard”.</p></div>
@@ -112,12 +130,14 @@
       </div>
     </section>
   </main>
+  <div id="toast" class="toast" role="status" hidden><span id="toastText"></span><button id="dismissToast" class="outline">Dismiss</button></div>
   <dialog id="settings"><form id="settingsForm"><div class="eyebrow">CONNECTION</div><h2>Model settings</h2><p class="sub">Use an endpoint you control. An API key is optional for local Ollama.</p>
     <label>Base URL<input id="baseUrl" type="url" placeholder="http://localhost:11434/v1" required></label>
     <label>Model<input id="modelName" placeholder="llama3.2" required></label>
     <label>API key (optional)<input id="apiKey" type="password" autocomplete="off"></label>
     <div class="dialog-actions"><button type="button" id="cancel" class="outline">Cancel</button><button class="primary">Use model</button></div>
   </form></dialog>
+  <script src="workspace.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
