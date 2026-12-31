@@ -1,5 +1,14 @@
 # Kryptone AI
 
+## Voice showcase
+
+Open **Voice showcase** in the web sidebar for the responsive landing page.
+It uses the project’s live 3D portrait with an original SVG fallback, and links
+directly to the Voice Assistant. The light visual direction is inspired by
+[Lumin by Alex Bellingham](https://dribbble.com/shots/23022517-Lumin-Rest-AI-Voice-Assistant);
+the reference artwork is not included. Kryptone is presented as a choice for
+local voice workflows, with its requirements explained on the page.
+
 ## Voice Assistant
 
 Open **Voice Assistant** in the sidebar. Use **Push to talk** for one request,
@@ -206,6 +215,10 @@ the desktop bundle in the sibling `Kryptone Assistant` folder (or in
 `character-build` when working from the web repository alone).
 
 ## Publish and request Google indexing
+
+Publishing makes the web workspace available at a public URL. Indexing lets
+Google consider that URL for search results. Neither is needed for local use;
+indexing is optional and does not guarantee ranking or inclusion.
 
 Deploy this repository to Vercel with Vite, `npm run build`, and output `dist`.
 On production builds, set the Vercel system environment variables to expose

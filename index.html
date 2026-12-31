@@ -27,7 +27,7 @@
       <button class="nav" data-page="voice"><span>♩</span> Voice Assistant</button>
       <button class="nav" data-page="compare"><span>▥</span> Compare</button>
       <button class="nav" data-page="library"><span>▤</span> Setup guide</button>
-      <a class="nav" href="./about.html"><span>◎</span> About Kryptone</a>
+      <a class="nav" href="./about.html"><span>◎</span> Voice showcase</a>
     </nav>
     <div class="rail-bottom"><span class="status-dot"></span> Browser workspace<br><small>Desktop edition available</small></div>
   </aside>
@@ -153,9 +153,14 @@
         <article class="card"><div class="eyebrow">CAPABILITIES</div><h2>Availability and limits</h2>
           <p>See which features work locally, which need a model or internet permission, and which require the desktop app. Account sync and alarms while closed are not included.</p><button class="outline" data-open-taskstudio>Open capability guide ↗</button>
         </article>
+        <article class="card"><div class="eyebrow">OPTIONAL / DISCOVERY</div><h2>Why publish and request Google indexing?</h2>
+          <p>Publishing gives people a public URL. Google indexing can make that URL eligible to appear in Search. You do not need it to use Kryptone, and a request does not guarantee ranking or inclusion.</p>
+          <ol class="steps"><li>Deploy the web project to a public host such as Vercel.</li><li>Verify the domain in Google Search Console and submit its <code>sitemap.xml</code>.</li><li>Inspect the home and voice showcase URLs and choose Request indexing if available.</li></ol>
+          <p><a href="https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl">Google’s indexing instructions ↗</a></p>
+        </article>
       </div>
     </section>
-    <footer class="public-intro"><h2>Kryptone AI desktop assistant</h2><p>Explore a local AI workspace with voice, a floating desktop pet, visual Pilot, model selection and procedural 3D tools. The Windows edition runs local models through Ollama.</p><a href="./about.html">About Kryptone AI and installation</a></footer>
+    <footer class="public-intro"><h2>Kryptone AI desktop assistant</h2><p>Explore a local AI workspace with voice, a floating desktop pet, visual Pilot, model selection and procedural 3D tools. The Windows edition runs local models through Ollama.</p><a href="./about.html">Explore the Kryptone voice showcase</a></footer>
   </main>
   <div id="toast" class="toast" role="status" hidden><span id="toastText"></span><button id="dismissToast" class="outline">Dismiss</button></div>
   <dialog id="settings"><form id="settingsForm"><div class="eyebrow">CONNECTION</div><h2>Model settings</h2><p class="sub">Use an endpoint you control. An API key is optional for local Ollama.</p>

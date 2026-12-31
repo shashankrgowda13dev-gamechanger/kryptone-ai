@@ -248,6 +248,7 @@ setInterval(()=>{
   $('toastText').textContent=due.map(r=>'Reminder: '+r.text).join(' · ');$('toast').hidden=false;
 },1000);
 welcome();renderBoard();state('ready');
+if(new URLSearchParams(location.search).get('view')==='voice')page('voice');
 window.kryptoneStudioRun=async q=>(await local(q))?.text??null;
 window.kryptoneStudioLaunch=async(kind,value)=>{
   if(working||attachment)throw Error('Finish the current conversation first.');

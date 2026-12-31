@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" role="img" aria-labelledby="title">
+  <title id="title">Kryptone porcelain character portrait</title>
+  <defs>
+    <linearGradient id="coat" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f8ffff"/><stop offset=".4" stop-color="#b5cdd1"/><stop offset=".7" stop-color="#858fae"/><stop offset="1" stop-color="#e2b9b3"/></linearGradient>
+    <radialGradient id="face" cx="35%" cy="24%" r="85%"><stop stop-color="#fff8e9"/><stop offset=".42" stop-color="#f1dfcc"/><stop offset=".73" stop-color="#d6b8a8"/><stop offset="1" stop-color="#987b83"/></radialGradient>
+    <linearGradient id="hair" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f7ffff"/><stop offset=".27" stop-color="#a8d4d1"/><stop offset=".54" stop-color="#aeb3d0"/><stop offset=".8" stop-color="#808aa6"/><stop offset="1" stop-color="#e5c6bc"/></linearGradient>
+    <linearGradient id="shade" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#a37f81" stop-opacity="0"/><stop offset="1" stop-color="#846c7a" stop-opacity=".65"/></linearGradient>
+    <radialGradient id="eye"><stop stop-color="#182e35"/><stop offset=".42" stop-color="#315560"/><stop offset=".7" stop-color="#6aada7"/><stop offset="1" stop-color="#344b58"/></radialGradient>
+    <clipPath id="head"><path d="M144 188 Q144 100 240 91 Q337 98 336 188 L328 245 Q320 295 282 326 Q262 345 240 346 Q215 343 195 325 Q159 295 151 248Z"/></clipPath>
+  </defs>
+  <path d="M72 454 Q79 403 166 381 L203 364 278 364 318 381 Q401 401 410 454Z" fill="url(#coat)" stroke="#b3c8ca" stroke-width="2"/>
+  <path d="M207 306 Q212 350 198 371 Q237 400 282 370 Q268 350 274 306Z" fill="url(#face)"/>
+  <path d="M192 368 Q240 396 288 368 L292 379 Q244 410 188 380Z" fill="#4a9693" stroke="#b5efe2" stroke-width="3"/>
+  <path d="M150 205 Q133 189 132 211 Q134 246 154 249 M331 205 Q346 189 348 211 Q345 246 327 250" fill="url(#face)" stroke="#c5a89e" stroke-width="2"/>
+  <path d="M144 188 Q144 100 240 91 Q337 98 336 188 L328 245 Q320 295 282 326 Q262 345 240 346 Q215 343 195 325 Q159 295 151 248Z" fill="url(#face)"/>
+  <path d="M247 102 Q343 125 338 240 Q323 318 260 343 Q302 295 291 219 Q284 150 247 102Z" fill="url(#shade)" clip-path="url(#head)"/>
+  <path d="M160 202 Q183 186 211 198 M268 198 Q296 186 318 202" fill="none" stroke="#8d807f" stroke-width="5" stroke-linecap="round"/>
+  <path d="M162 220 Q184 203 211 220 Q189 237 165 224Z M268 220 Q295 203 317 219 L314 224 Q291 237 268 220Z" fill="#f8eee1" stroke="#8f7879" stroke-width="2"/>
+  <ellipse cx="189" cy="220" rx="9" ry="10" fill="url(#eye)"/><ellipse cx="291" cy="220" rx="9" ry="10" fill="url(#eye)"/>
+  <circle cx="186" cy="216" r="2.6" fill="white"/><circle cx="288" cy="216" r="2.6" fill="white"/>
+  <path d="M238 216 Q230 248 222 263 Q235 272 250 263" fill="none" stroke="#bd988c" stroke-width="3" stroke-linecap="round"/>
+  <path d="M211 293 Q239 285 268 293 Q242 306 211 293Z" fill="#b98583"/><path d="M214 293 Q241 297 265 292" fill="none" stroke="#956e72" stroke-width="1.5"/>
+  <path d="M140 196 Q126 139 155 102 Q184 60 245 59 Q307 64 329 105 Q351 140 336 197 Q325 155 298 141 Q274 126 253 109 Q220 150 162 159Z" fill="url(#hair)" stroke="#b7c7ca" stroke-width="2"/>
+  <g fill="none" stroke="#f4ffff" stroke-opacity=".48" stroke-width="2" stroke-linecap="round">
+    <path d="M143 169 Q155 96 238 68 M151 156 Q171 96 247 69 M161 148 Q192 99 254 72 M175 140 Q207 101 262 74 M192 131 Q221 100 268 77 M210 121 Q242 94 274 80 M233 108 Q258 91 280 83 M276 85 Q325 115 334 168 M285 91 Q322 122 336 181 M294 99 Q323 132 334 188"/>
+  </g>
+</svg>

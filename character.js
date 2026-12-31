@@ -108,5 +108,5 @@ function mountPortrait(host,isPet=false){
   renderer.setAnimationLoop(()=>{if(document.hidden||!host.getClientRects().length)return;rig.rotation.x+=(target.x-rig.rotation.x)*.08;rig.rotation.y+=(target.y-rig.rotation.y)*.08;renderer.render(scene,camera);});
   window.addEventListener('pagehide',()=>{window.removeEventListener('kryptone:palette',applyPalette);renderer.setAnimationLoop(null);observer.disconnect();idle?.kill();blink?.kill();renderer.dispose();},{once:true});
 }
-function init(){document.querySelectorAll('.stage .orb-area,.stage .visual').forEach(el=>mountPortrait(el));const pet=document.querySelector('#mini #open');if(pet)mountPortrait(pet,true);}
+function init(){document.querySelectorAll('.stage .orb-area,.stage .visual,.portrait-hero').forEach(el=>mountPortrait(el));const pet=document.querySelector('#mini #open');if(pet)mountPortrait(pet,true);}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
