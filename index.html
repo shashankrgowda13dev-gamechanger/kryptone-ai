@@ -14,6 +14,8 @@
       <button class="nav" data-page="organizer"><span>☷</span> Organizer</button>
       <button class="nav" data-page="models"><span>✧</span> Model hub</button>
       <button class="nav" data-page="studio"><span>◇</span> 3D Studio</button>
+      <button class="nav" data-page="day"><span>☀</span> Daily desk</button>
+      <button class="nav" data-page="compare"><span>▥</span> Compare</button>
       <button class="nav" data-page="library"><span>▤</span> Setup guide</button>
     </nav>
     <div class="rail-bottom"><span class="status-dot"></span> Browser workspace<br><small>Desktop edition available</small></div>
@@ -81,6 +83,8 @@
         <button class="primary" id="obj">Export OBJ</button> <button class="outline" id="blend">Blender code</button>
       </div><div class="card canvas-card"><canvas id="canvas" width="700" height="500" aria-label="Rotating 3D shape preview"></canvas></div></div>
     </section>
+    <section id="day" class="page" hidden><div class="card"><div class="eyebrow">PERSONAL WORKSPACE</div><h2>Daily desk</h2><div data-day-desk></div></div></section>
+    <section id="compare" class="page" hidden><div class="card"><div class="eyebrow">PRODUCT OVERVIEW</div><h2>Compare assistants</h2><div data-comparison></div></div></section>
     <section id="library" class="page" hidden>
       <div class="guide-wrap">
         <article class="card guide-hero"><div class="eyebrow">GET STARTED</div><h2>Install Kryptone on Windows</h2>
@@ -133,7 +137,7 @@
           </div>
         </article>
         <article class="card"><div class="eyebrow">CURRENT LIMITS</div><h2>What is not included</h2>
-          <p>Kryptone is a prototype. Gmail and Google Calendar sync, Telegram, voice identity, automatic news, palm gestures and alarms while closed are not implemented. Pilot needs approval for each step and is not an unattended agent. Browser voice and model availability depend on the browser and provider.</p>
+          <p>Kryptone is a prototype. Daily desk imports calendar and email files and downloads email drafts; it does not sync Gmail or Google Calendar. Telegram, voice identity, automatic news monitoring, palm gestures and alarms while closed are not implemented. Pilot needs approval for each step. Browser voice and model availability depend on the browser and provider.</p>
         </article>
       </div>
     </section>

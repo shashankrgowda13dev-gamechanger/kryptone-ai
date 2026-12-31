@@ -147,3 +147,9 @@ controls and offline models run on Windows, not on Vercel.
 
 Project code is Apache License 2.0; see `LICENSE` and the notice in the desktop
 archive. Models and dependencies have their own terms.
+# Daily desk and comparison
+
+Use **Daily desk** to import ICS events, view EML files, download an email draft,
+refresh Hacker News headlines, and schedule a local brief while the workspace is
+open. Imports do not sync accounts; recurring events are not expanded. Use
+**Compare** for linked descriptions of competing products and current limits.

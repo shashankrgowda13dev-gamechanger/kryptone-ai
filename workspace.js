@@ -23,6 +23,9 @@ function message(role,text){
   const content=document.createElement('span');content.textContent=text;box.append(who,content);
   $('messages').append(box);$('messages').scrollTop=$('messages').scrollHeight;return {box,content};
 }
+window.addEventListener('kryptone:daily-brief',async()=>{
+  const brief=await local('Morning brief');if(brief)message('assistant','Daily brief\n'+brief.text);
+});
 function welcome(){
   message('assistant','Hello. Ask a question or try a command. Connect a model for open-ended answers.');
   const group=document.createElement('div');group.className='suggestions';
@@ -34,7 +37,7 @@ function welcome(){
 function page(name){
   document.querySelectorAll('.nav').forEach(n=>n.classList.toggle('active',n.dataset.page===name));
   document.querySelectorAll('.page').forEach(p=>p.hidden=p.id!==name);
-  $('pageTitle').textContent={assistant:'Assistant',organizer:'Organizer',models:'Model hub',studio:'3D Studio',library:'Setup guide'}[name];
+  $('pageTitle').textContent={assistant:'Assistant',organizer:'Organizer',models:'Model hub',studio:'3D Studio',day:'Daily desk',compare:'Compare assistants',library:'Setup guide'}[name];
   window.dispatchEvent(new CustomEvent('kryptone:page',{detail:name}));
   if(name==='organizer')renderBoard();
 }
@@ -72,6 +75,10 @@ $('reminderForm').onsubmit=e=>{
 $('reminderAt').oninput=()=>$('reminderAt').setCustomValidity('');
 async function local(q){
   const t=q.trim();let m;
+  if(/^(morning brief|my day|today.?s brief)[.!]?$/i.test(t)){
+    const events=(window.kryptoneDayEvents?.()||[]).map(e=>e.title);
+    return {text:new Date().toLocaleDateString(undefined,{dateStyle:'full'})+'\nTasks: '+(tasks.filter(x=>!x.done).map(x=>x.text).join(', ')||'none')+'\nCalendar: '+(events.join(', ')||'no imported events today')};
+  }
   if(/^(what time is it|time)[?.!]*$/i.test(t))return {text:'The time is '+new Date().toLocaleTimeString()+'.'};
   if(/^(what (day|date) is it|date)[?.!]*$/i.test(t))return {text:new Date().toLocaleDateString(undefined,{dateStyle:'full'})};
   if((m=t.match(/^search (?:my )?notes (?:for )?(.+)$/i))){
@@ -164,6 +171,10 @@ async function modelReply(messages,onText,signal){
 }
 async function send(raw){
   const q=String(raw).trim();if(!q||working)return;
+  if(!attachment&&/^(?:(show|open|read) (the )?(news|daily desk|compare assistants)|compare assistants)[.!]?$/i.test(q)){
+    const compare=/compare assistants/i.test(q);page(compare?'compare':'day');
+    if(!compare&&/news/i.test(q))document.querySelector('[data-day-news]')?.click();return;
+  }
   working=true;stopListening();cancelSpeech();$('input').value='';$('sendButton').disabled=true;
   const file=attachment;attachment=null;renderAttachment();
   message('user',q+(file?'\n[Attached: '+file.name+']':''));history.push({role:'user',content:q});

@@ -1,0 +1,6 @@
+.compare-scroll{overflow:auto;margin-top:16px;border:1px solid #d6dce7;border-radius:14px}
+.compare-table{border-collapse:collapse;width:100%;min-width:940px;font-size:13px;text-align:left;line-height:1.45;background:#fff;color:#243044}
+.compare-table th,.compare-table td{padding:12px;vertical-align:top;border-bottom:1px solid #d6dce7;border-right:1px solid #d6dce7}
+.compare-table th{font-weight:650}.compare-table thead{background:#e7ebf4}.compare-table tbody th{background:#f1f3f8;position:sticky;left:0}
+.compare-table td:nth-child(2),.compare-table thead th:nth-child(2){background:#e9f0ff;color:#203256}
+.compare-table a{color:inherit;text-decoration:underline;text-underline-offset:3px}

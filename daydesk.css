@@ -1,0 +1,9 @@
+.day-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:14px;align-items:start}
+.day-card{border:1px solid #aeb9ce66;border-radius:16px;padding:18px;min-width:0}
+.day-card h2{margin:0 0 8px}.day-card p{font-size:14px;line-height:1.5;margin:8px 0;overflow-wrap:anywhere}
+.day-card form,.day-card form label{display:grid;gap:7px}.day-card form{margin-top:14px;gap:10px}
+.day-card input,.day-card textarea{font:inherit;min-width:0;width:100%;padding:8px;border:1px solid #aeb9ce88;border-radius:8px;background:transparent;color:inherit}
+.day-card button,.day-file{font:inherit;border:1px solid #aeb9ce88;border-radius:9px;padding:8px 12px;cursor:pointer;background:#8798ba22;color:inherit}
+.day-file{display:block;margin-top:12px}.day-file input{margin-top:6px;font-size:12px;border:0;padding:0}
+.day-card pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:260px;overflow:auto;font-size:12px}.day-card a{text-decoration:underline;color:inherit}
+.day-card [data-day-enabled]{width:auto}.day-card [data-day-time]{width:auto;display:inline-block;margin-top:8px}

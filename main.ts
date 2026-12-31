@@ -2,6 +2,10 @@ import { gsap } from 'gsap';
 import catalog from './models.json';
 import './style.css';
 import './motion.css';
+import './comparison.css';
+import './daydesk.css';
+import './comparison.js';
+import './daydesk.js';
 import './workspace.js';
 import './app.js';
 
