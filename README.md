@@ -1,5 +1,19 @@
 # Kryptone AI
 
+## Voice Assistant
+
+Open **Voice Assistant** in the sidebar. Use **Push to talk** for one request,
+or **Live conversation** to listen between replies. The Windows edition also
+offers **Hands-free** with the Kryptone or Ultron wake word. Stop voice to end
+the session. The view shows the latest transcript and reply.
+
+Windows requires the Whisper setup included with the desktop ZIP and uses
+local transcription and the Windows speech voice. The browser uses its speech
+recognition and synthesis APIs; recognition may send audio to the browser
+provider and requires permission. Select a recognition language before starting.
+Model answers require a connected model; built-in commands such as “Show tasks”
+work locally.
+
 ## Daylight color system
 
 The workspace and Windows pet use a light palette. Open **Color palette** in

@@ -2,12 +2,12 @@ import { download } from './utils';
 const $=id=>document.getElementById(id);
 const stateNames={ready:'Your workspace is ready.',listening:'Listening for your next turn.',thinking:'Preparing a reply…',speaking:'Reading the reply aloud.'};
 function state(s){
-  window.dispatchEvent(new CustomEvent('kryptone:state',{detail:s}));
   $('stage').dataset.state=s;$('stateLabel').textContent=s[0].toUpperCase()+s.slice(1);
   $('stateHint').textContent=stateNames[s];
   document.querySelectorAll('.states button').forEach(b=>b.classList.toggle('selected',b.dataset.state===s));
+  window.dispatchEvent(new CustomEvent('kryptone:state',{detail:s}));
 }
-let settings=null,working=false,live=false,recognizer=null,recognizing=false,utterance=null,speechDone=null,controller=null,attachment=null;
+let settings=null,working=false,live=false,voiceOnce=false,voiceReplyOnce=false,recognizer=null,recognizing=false,utterance=null,speechDone=null,controller=null,attachment=null;
 let notes=[],tasks=[],reminders=[],history=[];
 try{
   notes=JSON.parse(localStorage.getItem('kt-notes')||'[]');
@@ -18,6 +18,7 @@ function save(){
   try{for(const [k,v] of Object.entries({notes,tasks,reminders}))localStorage.setItem('kt-'+k,JSON.stringify(v));}catch{}
 }
 function message(role,text){
+  if(role==='assistant')window.dispatchEvent(new CustomEvent('kryptone:reply',{detail:text}));
   const box=document.createElement('div');box.className='msg '+role;
   const who=document.createElement('span');who.className='who';who.textContent=role==='user'?'You':'Kryptone';
   const content=document.createElement('span');content.textContent=text;box.append(who,content);
@@ -37,7 +38,7 @@ function welcome(){
 function page(name){
   document.querySelectorAll('.nav').forEach(n=>n.classList.toggle('active',n.dataset.page===name));
   document.querySelectorAll('.page').forEach(p=>p.hidden=p.id!==name);
-  $('pageTitle').textContent={assistant:'Assistant',organizer:'Organizer',models:'Model hub',studio:'3D Studio',day:'Daily desk',taskstudio:'Task Studio',compare:'Compare assistants',library:'Setup guide'}[name];
+  $('pageTitle').textContent={assistant:'Assistant',organizer:'Organizer',models:'Model hub',studio:'3D Studio',day:'Daily desk',taskstudio:'Task Studio',voice:'Voice Assistant',compare:'Compare assistants',library:'Setup guide'}[name];
   window.dispatchEvent(new CustomEvent('kryptone:page',{detail:name}));
   if(name==='organizer')renderBoard();
 }
@@ -129,25 +130,35 @@ function speak(text){
   });
 }
 function listen(){
-  if(!live||working||utterance||recognizing)return;
+  if((!live&&!voiceOnce)||working||utterance||recognizing)return;
   const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
   if(!Recognition){disableLive();message('assistant','Speech recognition is unavailable in this browser.');return;}
-  const rec=new Recognition();recognizer=rec;rec.lang=navigator.language||'en-US';rec.continuous=false;rec.interimResults=false;
+  const rec=new Recognition();recognizer=rec;rec.lang=window.kryptoneVoiceLanguage||navigator.language||'en-US';rec.continuous=false;rec.interimResults=false;
   rec.onstart=()=>{if(rec===recognizer){recognizing=true;state('listening');}};
-  rec.onresult=e=>{if(rec===recognizer)send(e.results[0][0].transcript);};
-  rec.onerror=e=>{if(rec===recognizer&&['not-allowed','service-not-allowed','audio-capture'].includes(e.error)){disableLive();message('assistant','Microphone unavailable. Check browser microphone permission.');}};
-  rec.onend=()=>{if(rec===recognizer){recognizing=false;recognizer=null;if(live&&!working&&!utterance)setTimeout(listen,300);}};
+  rec.onresult=e=>{if(rec===recognizer){const text=e.results[0][0].transcript;voiceReplyOnce=voiceOnce;voiceOnce=false;window.dispatchEvent(new CustomEvent('kryptone:heard',{detail:text}));send(text);}};
+  rec.onerror=e=>{if(rec===recognizer&&['not-allowed','service-not-allowed','audio-capture'].includes(e.error)){disableLive();const text='Microphone unavailable. Check browser microphone permission.';window.dispatchEvent(new CustomEvent('kryptone:voice-error',{detail:text}));message('assistant',text);}};
+  rec.onend=()=>{if(rec===recognizer){recognizing=false;recognizer=null;if(voiceOnce){voiceOnce=false;state('ready');window.dispatchEvent(new Event('kryptone:voice-mode'));}if(live&&!working&&!utterance)setTimeout(listen,300);}};
   try{rec.start();recognizing=true;}catch{recognizing=false;recognizer=null;disableLive();message('assistant','Could not start speech recognition.');}
 }
 function stopListening(){const rec=recognizer;recognizer=null;recognizing=false;if(rec){try{rec.abort();}catch{}}}
 function disableLive(){
-  live=false;$('live').classList.remove('on');$('live').textContent='◉ Live voice';stopListening();cancelSpeech();if(!working)state('ready');
+  live=false;voiceOnce=false;$('live').classList.remove('on');$('live').textContent='◉ Live voice';stopListening();cancelSpeech();if(!working)state('ready');window.dispatchEvent(new Event('kryptone:voice-mode'));
 }
-$('live').onclick=async()=>{
-  if(live){disableLive();return;}
-  if(!window.SpeechRecognition&&!window.webkitSpeechRecognition){message('assistant','Speech recognition is unavailable in this browser.');return;}
+async function startWebVoice(mode){
+  if(working||live||voiceOnce)throw Error('Stop the current voice session first.');
+  if(!window.SpeechRecognition&&!window.webkitSpeechRecognition)throw Error('Speech recognition is unavailable in this browser.');
   if(!await window.kryptoneInternet.ask('Browser speech recognition may send microphone audio to your browser provider.'))return;
-  live=true;$('live').classList.add('on');$('live').textContent='◉ Live on';listen();
+  live=mode==='live';voiceOnce=mode==='once';
+  if(live){$('live').classList.add('on');$('live').textContent='◉ Live on';}
+  window.dispatchEvent(new Event('kryptone:voice-mode'));listen();
+}
+$('live').onclick=async()=>{if(live){disableLive();return;}try{await startWebVoice('live');}catch(e){message('assistant',e.message);}};
+window.kryptoneVoiceSnapshot=()=>({mode:voiceOnce?'once':live?'live':'off',state:document.getElementById('stage').dataset.state});
+window.kryptoneVoiceControl=async mode=>{
+  if(mode==='stop'||mode==='off'){disableLive();return;}
+  if(mode==='finish'){if(voiceOnce&&recognizer){try{recognizer.stop();}catch{disableLive();}}return;}
+  if(mode==='once'||mode==='live')return startWebVoice(mode);
+  throw Error('This mode is unavailable in the browser.');
 };
 $('stop').onclick=()=>{cancelSpeech();if(!working)state(live?'listening':'ready');if(live)listen();};
 $('stopReply').onclick=()=>controller?.abort();
@@ -204,9 +215,10 @@ async function send(raw){
     else reply=(reply?reply+'\n':'')+'Could not complete the model reply. '+e.message;
   }finally{controller=null;$('stopReply').hidden=true;$('sendButton').disabled=false;working=false;}
   const out=draft||message('assistant','');out.content.textContent=reply;
+  window.dispatchEvent(new CustomEvent('kryptone:reply',{detail:reply}));
   if(link){const a=document.createElement('a');a.href=link;a.target='_blank';a.rel='noopener';a.textContent='Open search ↗';out.box.append(document.createElement('br'),a);}
   history.push({role:'assistant',content:reply});if(history.length>80)history=history.slice(-80);
-  state('ready');if(live||$('read').checked)await speak(reply);if(live)listen();
+  state('ready');if(live||$('read').checked||voiceReplyOnce)await speak(reply);voiceReplyOnce=false;if(live)listen();
 }
 $('compose').onsubmit=e=>{e.preventDefault();send($('input').value);};
 $('clear').onclick=()=>{if(working)return;cancelSpeech();history=[];$('messages').replaceChildren();welcome();if(live)listen();};

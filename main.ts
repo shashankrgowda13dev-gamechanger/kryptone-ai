@@ -17,6 +17,8 @@ import './taskstudio.js';
 import './app.js';
 import './palette.css';
 import './palette.js';
+import './voiceconsole.css';
+import './voiceconsole.js';
 
 type Model = {
   id: string;
