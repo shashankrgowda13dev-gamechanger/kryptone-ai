@@ -1,4 +1,24 @@
-# Kryptone AI
+# Kryptone AI — Open source voice assistant for Windows
+
+Kryptone AI combines local Ollama chat, offline Windows Whisper transcription,
+a 3D desktop pet and voice controlled workspace tools.
+
+**Explore:** [Voice assistant](about.html) · [Windows setup](desktop-guide.html) ·
+[Features and limits](features.html)
+
+## Find Kryptone in Google
+
+Publish the web workspace to a public URL. On Vercel, the production build uses
+the project production URL for canonical links and `sitemap.xml`; for another
+host, set `KRYPTONE_SITE_URL` to the public HTTPS origin when building. Verify
+the domain in Google Search Console, submit `sitemap.xml`, and inspect the home,
+voice, setup and features URLs. Request indexing when available.
+
+Google chooses titles, snippets, sitelinks and AI Overviews automatically. These
+steps help discovery but do not guarantee inclusion, ranking or a particular
+appearance. [Google’s sitelinks guidance](https://developers.google.com/search/docs/appearance/sitelinks)
+and [indexing instructions](https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl)
+explain the process.
 
 ## Voice showcase
 
