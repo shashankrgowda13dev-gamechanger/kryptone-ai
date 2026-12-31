@@ -1,0 +1,8 @@
+.character-canvas{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.orb-area.three-ready,.visual.three-ready{position:relative}
+.three-ready>.orb,.three-ready>.character{visibility:hidden}
+#mini #open.three-ready{position:relative}
+#mini .indicator{z-index:3}
+#mini #open.three-ready svg{visibility:hidden}
+.stage .three-ready .ring,.stage .three-ready .orbit,.stage .three-ready .dial{pointer-events:none}
+.public-intro{margin-top:35px;padding:22px 0;border-top:1px solid #303947;color:#b8c4d6}.public-intro h2{font-size:19px;color:#f0f4fa}.public-intro a{color:#c6dbff}.nav{text-decoration:none}

@@ -153,3 +153,24 @@ Use **Daily desk** to import ICS events, view EML files, download an email draft
 refresh Hacker News headlines, and schedule a local brief while the workspace is
 open. Imports do not sync accounts; recurring events are not expanded. Use
 **Compare** for linked descriptions of competing products and current limits.
+# 3D character and search visibility
+
+The workspace uses Three.js for the white character and GSAP for its poses.
+The Windows pet uses a bundled offline build with an SVG fallback when WebGL
+is unavailable. Run `npm run build:character` from this workspace to rebuild
+the desktop bundle in the sibling `Kryptone Assistant` folder (or in
+`character-build` when working from the web repository alone).
+
+## Publish and request Google indexing
+
+Deploy this repository to Vercel with Vite, `npm run build`, and output `dist`.
+On production builds, set the Vercel system environment variables to expose
+`VERCEL_ENV` and `VERCEL_PROJECT_PRODUCTION_URL`. The build generates canonical
+links, `robots.txt` and a sitemap for the workspace and About page. Preview
+deployments disallow crawling. If hosting elsewhere, configure the equivalent
+production origin in `vite.config.mjs`.
+
+After deployment, add and verify the public domain in Google Search Console,
+submit `https://YOUR-DOMAIN/sitemap.xml`, and inspect the home and About URLs.
+Google decides whether and when to index or rank pages. A sitemap does not
+guarantee placement or visibility. See the [Google indexing guide](https://developers.google.com/search/docs/crawling-indexing/sitemaps/overview).

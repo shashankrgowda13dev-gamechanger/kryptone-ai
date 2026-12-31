@@ -4,7 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b0d11">
-  <title>Kryptone · AI workspace</title>
+  <title>Kryptone AI | Local desktop assistant and 3D workspace</title>
+  <meta name="description" content="Kryptone AI is an open source desktop assistant with local Ollama chat, offline Whisper voice, a 3D character, visual Pilot and a daily workspace.">
+  <meta name="robots" content="index,follow">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Kryptone AI | Your local AI workspace">
+  <meta property="og:description" content="Explore the open source Kryptone AI desktop pet, local models, voice, 3D tools and daily workspace.">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="./kryptone-icon.svg" type="image/svg+xml">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Kryptone AI","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows, Web","description":"Open source AI workspace with local chat, voice, 3D tools and a desktop pet."}</script>
 </head>
 <body>
   <aside class="rail">
@@ -17,6 +25,7 @@
       <button class="nav" data-page="day"><span>☀</span> Daily desk</button>
       <button class="nav" data-page="compare"><span>▥</span> Compare</button>
       <button class="nav" data-page="library"><span>▤</span> Setup guide</button>
+      <a class="nav" href="./about.html"><span>◎</span> About Kryptone</a>
     </nav>
     <div class="rail-bottom"><span class="status-dot"></span> Browser workspace<br><small>Desktop edition available</small></div>
   </aside>
@@ -141,6 +150,7 @@
         </article>
       </div>
     </section>
+    <footer class="public-intro"><h2>Kryptone AI desktop assistant</h2><p>Explore a local AI workspace with voice, a floating desktop pet, visual Pilot, model selection and procedural 3D tools. The Windows edition runs local models through Ollama.</p><a href="./about.html">About Kryptone AI and installation</a></footer>
   </main>
   <div id="toast" class="toast" role="status" hidden><span id="toastText"></span><button id="dismissToast" class="outline">Dismiss</button></div>
   <dialog id="settings"><form id="settingsForm"><div class="eyebrow">CONNECTION</div><h2>Model settings</h2><p class="sub">Use an endpoint you control. An API key is optional for local Ollama.</p>
