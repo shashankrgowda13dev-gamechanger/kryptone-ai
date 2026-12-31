@@ -90,6 +90,21 @@ failed pulls so you can retry. MedGemma is not a substitute for a clinician.
 
 ## Desktop tasks and examples
 
+Open **Task Studio** for editable workflows, task examples, a local file shelf
+and the capability guide. The Windows edition also includes app, media, PC
+status and Visual Pilot examples. Pilot opens a prepared task for review.
+
+Choose a workflow, enter a topic if it uses `{topic}`, edit the commands and
+select **Run workflow**. Each step saves immediately; **Stop after step** keeps
+completed changes. Save a recipe to reuse it later. Supported steps include
+briefs, task and note lists, note search, adding tasks or notes, and reminders.
+
+The file shelf accepts up to 50 text files of 60 KB each. Search names and
+contents, preview a file, or ask the assistant to summarize it. Files stay in
+the workspace's browser storage until removed or that storage is cleared.
+Model replies require a connected model; remote model requests ask for internet
+permission. Web and Windows workspaces keep separate local data.
+
 | Task | Example or where to open it |
 | --- | --- |
 | Questions, writing and code | Type or speak a request with an installed Ollama model. |
@@ -114,14 +129,15 @@ Pilot can propose clicks, scrolling, typing, Tab, Enter and Escape. It needs
 approval at each step and can misread the screen. 3D scenes use geometric
 primitives; complex organic models need further editing.
 
-## Current limits
+## Capability guide and limits
 
 Gmail and Google Calendar sync, Telegram, voice identity, automatic news, palm
 gestures and alarms while the app is closed are not implemented. Reminders
 appear when the app is open or reopened. Browser voice
 and model access depend on the browser and provider. The desktop app uses local
 Whisper after setup; voice pauses during replies. The web workspace cannot
-control Windows applications.
+control Windows applications. Open **Task Studio → Capabilities** for a guide to
+the availability of each feature in the current workspace.
 
 ## Develop the web workspace
 

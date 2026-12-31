@@ -11,7 +11,9 @@ import './internet.js';
 import './internet.css';
 import './comparison.js';
 import './daydesk.js';
+import './taskstudio.css';
 import './workspace.js';
+import './taskstudio.js';
 import './app.js';
 
 type Model = {

@@ -37,7 +37,7 @@ function welcome(){
 function page(name){
   document.querySelectorAll('.nav').forEach(n=>n.classList.toggle('active',n.dataset.page===name));
   document.querySelectorAll('.page').forEach(p=>p.hidden=p.id!==name);
-  $('pageTitle').textContent={assistant:'Assistant',organizer:'Organizer',models:'Model hub',studio:'3D Studio',day:'Daily desk',compare:'Compare assistants',library:'Setup guide'}[name];
+  $('pageTitle').textContent={assistant:'Assistant',organizer:'Organizer',models:'Model hub',studio:'3D Studio',day:'Daily desk',taskstudio:'Task Studio',compare:'Compare assistants',library:'Setup guide'}[name];
   window.dispatchEvent(new CustomEvent('kryptone:page',{detail:name}));
   if(name==='organizer')renderBoard();
 }
@@ -236,3 +236,14 @@ setInterval(()=>{
   $('toastText').textContent=due.map(r=>'Reminder: '+r.text).join(' · ');$('toast').hidden=false;
 },1000);
 welcome();renderBoard();state('ready');
+window.kryptoneStudioRun=async q=>(await local(q))?.text??null;
+window.kryptoneStudioLaunch=async(kind,value)=>{
+  if(working||attachment)throw Error('Finish the current conversation first.');
+  if(kind==='view'){page(value);return;}
+  page('assistant');await send(value);
+};
+window.kryptoneStudioAsk=async(name,text)=>{
+  if(working||attachment)throw Error('Finish the current conversation or attachment first.');
+  attachment={name,text};renderAttachment();page('assistant');
+  await send('Summarize the attached file and list next steps.');
+};

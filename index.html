@@ -23,6 +23,7 @@
       <button class="nav" data-page="models"><span>✧</span> Model hub</button>
       <button class="nav" data-page="studio"><span>◇</span> 3D Studio</button>
       <button class="nav" data-page="day"><span>☀</span> Daily desk</button>
+      <button class="nav" data-page="taskstudio"><span>☷</span> Task Studio</button>
       <button class="nav" data-page="compare"><span>▥</span> Compare</button>
       <button class="nav" data-page="library"><span>▤</span> Setup guide</button>
       <a class="nav" href="./about.html"><span>◎</span> About Kryptone</a>
@@ -94,6 +95,7 @@
     </section>
     <section id="day" class="page" hidden><div class="card"><div class="eyebrow">PERSONAL WORKSPACE</div><h2>Daily desk</h2><div data-day-desk></div></div></section>
     <section id="compare" class="page" hidden><div class="card"><div class="eyebrow">PRODUCT OVERVIEW</div><h2>Compare assistants</h2><div data-comparison></div></div></section>
+    <section id="taskstudio" class="page" hidden><div class="card" data-task-studio></div></section>
     <section id="library" class="page" hidden>
       <div class="guide-wrap">
         <article class="card guide-hero"><div class="eyebrow">GET STARTED</div><h2>Install Kryptone on Windows</h2>
@@ -130,6 +132,7 @@
           <p>Browser restrictions may prevent a hosted page from reaching a local Ollama endpoint. Use the Windows app for local Ollama, offline Whisper and desktop controls.</p>
         </article>
         <article class="card"><div class="eyebrow">TASKS / DESKTOP</div><h2>What Kryptone can do</h2>
+          <p>Run and edit reusable examples in Task Studio, or keep text references in its local file shelf.</p><button class="outline" data-open-taskstudio>Open Task Studio ↗</button>
           <div class="task-guide">
             <div><strong>Chat and voice</strong><p>Ask questions, draft text or code with an installed model. Type, use push to talk, or turn on Live voice. Voice pauses during replies.</p></div>
             <div><strong>Notes and tasks</strong><p>Try “Note buy milk”, “Show notes”, “Task finish report”, “Show tasks” or “Morning brief”. Manage tasks in the Tasks panel.</p></div>
@@ -145,8 +148,8 @@
             <div><strong>Desktop pet</strong><p>Use the floating panel for chat and voice, move it with its grip, and reopen the workspace or Pilot. Choose Quit Kryptone to end the session.</p></div>
           </div>
         </article>
-        <article class="card"><div class="eyebrow">CURRENT LIMITS</div><h2>What is not included</h2>
-          <p>Kryptone is a prototype. Daily desk imports calendar and email files and downloads email drafts; it does not sync Gmail or Google Calendar. Telegram, voice identity, automatic news monitoring, palm gestures and alarms while closed are not implemented. Pilot needs approval for each step. Browser voice and model availability depend on the browser and provider.</p>
+        <article class="card"><div class="eyebrow">CAPABILITIES</div><h2>Availability and limits</h2>
+          <p>See which features work locally, which need a model or internet permission, and which require the desktop app. Account sync and alarms while closed are not included.</p><button class="outline" data-open-taskstudio>Open capability guide ↗</button>
         </article>
       </div>
     </section>
