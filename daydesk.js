@@ -72,7 +72,9 @@ function initDayDesk(root){
     find('[data-day-mail-status]').textContent='Draft downloaded. Open it in your mail app to review.';
   };
   find('[data-day-news]').onclick=async()=>{
-    const out=find('[data-day-headlines]');out.textContent='Loading…';
+    const out=find('[data-day-headlines]');
+    if(!await window.kryptoneInternet.ask('Headlines connect to the Hacker News public API.')){out.textContent='Internet request cancelled.';return;}
+    out.textContent='Loading…';
     try{const base='https://hacker-news.firebaseio.com/v0/';const r=await fetch(base+'topstories.json');if(!r.ok)throw Error();const ids=(await r.json()).slice(0,10);
       const items=await Promise.all(ids.map(async id=>{const response=await fetch(base+'item/'+id+'.json');return response.ok?response.json():null;}));
       out.replaceChildren();for(const item of items){if(!item?.title)continue;const p=document.createElement('p'),a=document.createElement('a');a.href=/^https?:\/\//i.test(item.url||'')?item.url:'https://news.ycombinator.com/item?id='+item.id;a.target='_blank';a.rel='noopener';a.textContent=item.title;p.append(a);out.append(p);}if(!out.childNodes.length)out.textContent='No headlines returned.';

@@ -174,3 +174,22 @@ After deployment, add and verify the public domain in Google Search Console,
 submit `https://YOUR-DOMAIN/sitemap.xml`, and inspect the home and About URLs.
 Google decides whether and when to index or rank pages. A sitemap does not
 guarantee placement or visibility. See the [Google indexing guide](https://developers.google.com/search/docs/crawling-indexing/sitemaps/overview).
+# Light portrait workspace
+
+Kryptone now uses a light palette and a sculpted, stylized porcelain portrait.
+Three.js renders the face and GSAP animates expressions, gaze and blinking.
+The Windows pet includes the same offline bundle. WebGL is required for the
+portrait; the existing SVG appears when WebGL is unavailable.
+
+Use **Internet: ask first** to manage permission. News, weather, web search,
+browser voice and remote model requests ask before connecting. Choose **Allow
+this time** or **Always allow**; choose **Keep offline** in the header settings
+to revoke the saved preference. Browser speech may use the browser provider's
+service. Local Ollama and desktop Whisper remain available without internet.
+Installation and model downloads still require internet separately.
+
+The design draws on the voice and screen workflows described by
+[Freefall](https://github.com/walidboulanouar/freefall),
+[OpenUltron](https://github.com/codeWithNitish01/OpenUltron) and
+[Skydive](https://openai.com/index/meet-skydive/). Pilot still reviews steps
+individually; live voice is turn based.

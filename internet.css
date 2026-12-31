@@ -1,0 +1,5 @@
+.internet-toggle,.internet-dialog button{font:inherit;cursor:pointer;border:1px solid #ccd9ef;border-radius:10px;background:#f0f5ff;color:#304d83;padding:8px 11px;font-size:12px;font-weight:600}
+.internet-dialog{box-sizing:border-box;width:min(92vw,440px);padding:24px;border:1px solid #d5dff0;border-radius:20px;background:#fff;color:#263650;box-shadow:0 20px 70px #253e6b30}
+.internet-dialog::backdrop{background:#26365055}.internet-dialog p{color:#50617a;line-height:1.55;margin:10px 0 18px}
+.internet-kicker{font-size:10px;letter-spacing:1.5px;color:#596c8a;font-weight:700}.internet-actions{display:flex;gap:8px;flex-wrap:wrap}
+.internet-dialog [data-always]{background:#345cc7;color:white;border-color:#345cc7}.internet-dialog [hidden]{display:none!important}

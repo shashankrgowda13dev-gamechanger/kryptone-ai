@@ -100,8 +100,12 @@ async function local(q){
   if((m=t.match(/^cancel reminder (\d+)[.!]?$/i))){
     const i=Number(m[1])-1;if(!reminders[i])return {text:'Reminder number not found.'};const [r]=reminders.splice(i,1);save();renderBoard();return {text:'Cancelled reminder: '+r.text};
   }
-  if((m=t.match(/^search (?:the )?web for\s+(.+)/i)))return {text:'Open search results for: '+m[1],link:'https://www.google.com/search?q='+encodeURIComponent(m[1])};
+  if((m=t.match(/^search (?:the )?web for\s+(.+)/i))){
+    if(!await window.kryptoneInternet.ask('Web search shares your query with Google when you open the results.'))return {text:'Internet request cancelled.'};
+    return {text:'Open search results for: '+m[1],link:'https://www.google.com/search?q='+encodeURIComponent(m[1])};
+  }
   if((m=t.match(/^weather (?:in|for)\s+(.+?)[?.!]?$/i))){
+    if(!await window.kryptoneInternet.ask('Weather sends the city to Open-Meteo.'))return {text:'Internet request cancelled.'};
     try{
       const geo=await fetch('https://geocoding-api.open-meteo.com/v1/search?'+new URLSearchParams({name:m[1],count:'1'}));
       if(!geo.ok)throw Error();const place=(await geo.json()).results?.[0];if(!place)return {text:'No matching city found.'};
@@ -139,14 +143,17 @@ function stopListening(){const rec=recognizer;recognizer=null;recognizing=false;
 function disableLive(){
   live=false;$('live').classList.remove('on');$('live').textContent='◉ Live voice';stopListening();cancelSpeech();if(!working)state('ready');
 }
-$('live').onclick=()=>{
+$('live').onclick=async()=>{
   if(live){disableLive();return;}
   if(!window.SpeechRecognition&&!window.webkitSpeechRecognition){message('assistant','Speech recognition is unavailable in this browser.');return;}
+  if(!await window.kryptoneInternet.ask('Browser speech recognition may send microphone audio to your browser provider.'))return;
   live=true;$('live').classList.add('on');$('live').textContent='◉ Live on';listen();
 };
 $('stop').onclick=()=>{cancelSpeech();if(!working)state(live?'listening':'ready');if(live)listen();};
 $('stopReply').onclick=()=>controller?.abort();
 async function modelReply(messages,onText,signal){
+  const endpoint=new URL(settings.url);
+  if(!['localhost','127.0.0.1','[::1]'].includes(endpoint.hostname)&&!await window.kryptoneInternet.ask('This sends your conversation and attachments to '+endpoint.hostname+'.'))throw Error('Internet request cancelled.');
   const headers={'Content-Type':'application/json'};if(settings.key)headers.Authorization='Bearer '+settings.key;
   const response=await fetch(settings.url+'/chat/completions',{method:'POST',headers,signal,
     body:JSON.stringify({model:settings.model,messages,stream:true})});

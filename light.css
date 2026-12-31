@@ -1,0 +1,20 @@
+:root{color-scheme:light;--bg:#f4f6fb;--panel:#fff;--line:#dce3ef;--muted:#58677d;--ink:#202b40;--accent:#345cc7;--glow:#7398f4}
+body{background:radial-gradient(ellipse at 65% 0%,#e8efff 0%,#f6f8fc 42%,#f1f4fa 100%);color:var(--ink)}
+.rail{background:linear-gradient(180deg,#fff 0%,#f3f6ff 100%);border-color:var(--line)}
+.logo{background:linear-gradient(145deg,#fff,#c3d3fa);color:#294b9b;box-shadow:0 4px 14px #4866a52b,inset 0 1px 1px #fff!important}
+.nav{color:#53647e}.nav.active,.nav:hover{background:#e6edff;color:#284ca7;border-color:#cbd9fa;box-shadow:inset 3px 0 #5279df}
+.stage,.chat,.card{box-shadow:0 10px 32px #536b9b13;border-color:var(--line)}
+.stage{background:radial-gradient(ellipse at 50% 38%,#fff 0%,#e6edff 39%,#dbe8fa 75%,#e5f3f6 100%)}
+.stage:before{background-image:radial-gradient(#6c85bd38 1px,transparent 1px);opacity:.7;mask-image:radial-gradient(ellipse,#000,transparent 83%)}
+.stage-meta,.sub{color:#566784}.ring,.r2,.r3{border-color:#7995ca45}.state-label{color:#243654}
+.states button,.outline,.suggestions button{background:#f5f8ff;color:#405371;border:1px solid #d6e0f2}
+.states .selected,.primary{background:#345cc7;color:#fff;border-color:#345cc7}.primary:hover{background:#284dab}
+.chat,.card,.dialog,dialog{background:#fff;color:var(--ink)}.chat-head{border-color:var(--line)}
+.msg,.suggestions button{background:#f1f5fc;color:#263954;border-color:#dbe4f2}.msg.user{background:#e0eaff;color:#244491;border-color:#c9d8fa}
+input:not([type=checkbox]):not([type=range]),select,textarea{background:#f8faff;color:var(--ink);border-color:#ced9eb}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline-color:#345cc7}
+.model-intro,.model-card,.canvas-card,.task-guide>div,.board-row{background:linear-gradient(145deg,#fff,#edf3ff);color:var(--ink)}
+.card p,.guide-wrap p,.steps,.guide-list,.task-guide p{color:#506079}.model-tag,.pull-command,.guide-wrap code,.guide-wrap pre{background:#eaf0ff;color:#29466f;border-color:#cbd9f1}
+.model-actions a,.guide-wrap a:not(.primary),.msg a,.public-intro a{color:#3057b5}.public-intro{color:#566784;border-color:var(--line)}.public-intro h2{color:var(--ink)}
+.toast{background:#fff;color:var(--ink);border-color:var(--line)}dialog::backdrop{background:#27395755}
+@media(max-width:760px){.rail{display:block}.rail nav{display:flex;overflow:auto;margin-top:10px}.nav{flex:none}.rail-bottom{display:none}}
