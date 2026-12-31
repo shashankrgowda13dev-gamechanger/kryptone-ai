@@ -1,5 +1,19 @@
 # Kryptone AI
 
+## Daylight color system
+
+The workspace and Windows pet use a light palette. Open **Color palette** in
+the sidebar to choose Aurora, Ocean, Citrus or Orchid. The choice is saved
+locally and updates the canvas, controls and portrait lighting. The pet follows
+the choice when it shares the workspace browser storage.
+
+The visual direction draws on the clean workspace organization of
+[Olyx by Repo Studio](https://dribbble.com/shots/27448217-Olyx-AI-Dashboard)
+and the luminous material study in
+[AI Ball by Endi](https://dribbble.com/shots/26501945-AI-Ball-Minimal-Futuristic-Interface-Concept).
+Kryptone's gradients, interface and procedural portrait are implemented in this
+project; the reference artwork is not included.
+
 Kryptone is a white character assistant with a browser workspace and a Windows
 desktop edition. The browser has local commands, voice controls and a primitive
 3D studio. The desktop edition adds local Ollama chat, Whisper transcription,

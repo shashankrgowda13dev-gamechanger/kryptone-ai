@@ -15,6 +15,8 @@ import './taskstudio.css';
 import './workspace.js';
 import './taskstudio.js';
 import './app.js';
+import './palette.css';
+import './palette.js';
 
 type Model = {
   id: string;

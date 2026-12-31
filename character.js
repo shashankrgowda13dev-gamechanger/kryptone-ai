@@ -12,11 +12,20 @@ function mountPortrait(host,isPet=false){
   const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(34,1,.1,40);
   camera.position.set(0,isPet?.23:.02,isPet?3.65:5.05);camera.lookAt(0,isPet?.23:0,0);
   scene.add(new THREE.HemisphereLight(0xfffbf4,0x9baec8,2.1));
-  const light=(color,intensity,x,y,z)=>{const l=new THREE.DirectionalLight(color,intensity);l.position.set(x,y,z);scene.add(l);};
-  light(0xfff4e7,3.1,-3,4,5);light(0xd5e6ff,2.7,3,2,-3);light(0xffffff,.9,1,-2,4);
+  const light=(color,intensity,x,y,z)=>{const l=new THREE.DirectionalLight(color,intensity);l.position.set(x,y,z);scene.add(l);return l;};
+  const keyLight=light(0xfff4e7,3.1,-3,4,5),rimLight=light(0xd5e6ff,2.7,3,2,-3),warmLight=light(0xffffff,.9,1,-2,4);
   const rig=new THREE.Group(),head=new THREE.Group();scene.add(rig);rig.add(head);head.position.y=.24;
   const skin=new THREE.MeshPhysicalMaterial({color:0xeadbd2,roughness:.48,metalness:.04,clearcoat:.25,clearcoatRoughness:.4});
-  const hair=new THREE.MeshPhysicalMaterial({color:0xbac5d0,roughness:.32,metalness:.28,clearcoat:.45,side:THREE.DoubleSide});
+  const hair=new THREE.MeshPhysicalMaterial({color:0xbac5d0,roughness:.32,metalness:.28,clearcoat:.45,iridescence:.28,iridescenceIOR:1.35,side:THREE.DoubleSide});
+  const enamel=new THREE.MeshPhysicalMaterial({color:0x68c9c1,roughness:.26,metalness:.3,clearcoat:.7});
+  function applyPalette(){
+    const css=getComputedStyle(document.documentElement),color=(key,fallback)=>css.getPropertyValue(key).trim()||fallback;
+    keyLight.color.set(color('--art-key','#fff4e7')).lerp(new THREE.Color(0xfff4e7),.58);
+    rimLight.color.set(color('--art-rim','#d5e6ff'));
+    warmLight.color.set(color('--art-warm','#ffffff'));
+    enamel.color.set(color('--glow','#68c9c1'));
+  }
+  applyPalette();window.addEventListener('kryptone:palette',applyPalette);
   const lip=new THREE.MeshStandardMaterial({color:0xb77e79,roughness:.55});
   const brow=new THREE.MeshStandardMaterial({color:0x7d7777,roughness:.7});
   const sphere=new THREE.SphereGeometry(1,32,24);
@@ -76,7 +85,7 @@ function mountPortrait(host,isPet=false){
   if(!isPet){
     oval(rig,skin,0,-.57,-.04,.24,.42,.24);
     oval(rig,hair,0,-1.06,-.12,.92,.33,.38);
-    const collar=new THREE.Mesh(new THREE.TorusGeometry(.26,.035,12,64),hair);collar.rotation.x=Math.PI/2;collar.position.set(0,-.77,-.04);rig.add(collar);
+    const collar=new THREE.Mesh(new THREE.TorusGeometry(.26,.035,12,64),enamel);collar.rotation.x=Math.PI/2;collar.position.set(0,-.77,-.04);rig.add(collar);
   }
   host.append(canvas);host.classList.add('three-ready');
   const resize=()=>{const r=host.getBoundingClientRect(),w=Math.max(1,r.width),h=Math.max(1,r.height);renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();};
@@ -97,7 +106,7 @@ function mountPortrait(host,isPet=false){
   area.addEventListener('pointermove',e=>{if(reduced.matches)return;const r=area.getBoundingClientRect();target.x=((e.clientY-r.top)/r.height-.5)*.13;target.y=((e.clientX-r.left)/r.width-.5)*.23;});
   area.addEventListener('pointerleave',()=>{target.x=target.y=0;});state(stage?.dataset.state||document.body.dataset.state||'ready');
   renderer.setAnimationLoop(()=>{if(document.hidden||!host.getClientRects().length)return;rig.rotation.x+=(target.x-rig.rotation.x)*.08;rig.rotation.y+=(target.y-rig.rotation.y)*.08;renderer.render(scene,camera);});
-  window.addEventListener('pagehide',()=>{renderer.setAnimationLoop(null);observer.disconnect();idle?.kill();blink?.kill();renderer.dispose();},{once:true});
+  window.addEventListener('pagehide',()=>{window.removeEventListener('kryptone:palette',applyPalette);renderer.setAnimationLoop(null);observer.disconnect();idle?.kill();blink?.kill();renderer.dispose();},{once:true});
 }
 function init(){document.querySelectorAll('.stage .orb-area,.stage .visual').forEach(el=>mountPortrait(el));const pet=document.querySelector('#mini #open');if(pet)mountPortrait(pet,true);}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
